@@ -1,0 +1,72 @@
+[
+  {
+    "width": 390,
+    "height": 844,
+    "checks": {
+      "focus": true,
+      "Q1": true,
+      "next": true,
+      "channel": true,
+      "feb": true,
+      "empty": true,
+      "refund chart": true,
+      "refund": true,
+      "overflow": true,
+      "origin": true,
+      "dialog fits": true
+    },
+    "resources": [
+      [
+        "style.css",
+        200
+      ],
+      [
+        "data.js",
+        200
+      ],
+      [
+        "ledger.js",
+        200
+      ],
+      [
+        "app.js",
+        200
+      ]
+    ]
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "checks": {
+      "focus": true,
+      "Q1": true,
+      "next": true,
+      "channel": true,
+      "feb": true,
+      "empty": true,
+      "refund chart": true,
+      "refund": true,
+      "overflow": true,
+      "origin": true,
+      "dialog fits": true
+    },
+    "resources": [
+      [
+        "style.css",
+        200
+      ],
+      [
+        "data.js",
+        200
+      ],
+      [
+        "ledger.js",
+        200
+      ],
+      [
+        "app.js",
+        200
+      ]
+    ]
+  }
+]
