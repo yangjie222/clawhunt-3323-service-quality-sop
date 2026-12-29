@@ -1,16 +1,15 @@
-<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>销售分析 · 澄数</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"></head>
-<body><a class="skip" href="#main">跳到主要内容</a>
-<header><div class="wrap row"><strong class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#5146dc"/><path d="M6 22L13 9l4 7 4-7 6 13H21l-2-5-3 6-3-6-2 5Z" fill="white"/></svg>澄数</strong><nav><a href="#main">销售概览</a><a href="#detail">交易明细</a></nav><button id="help">ⓘ　统计口径</button></div></header>
-<main class="wrap" id="main"><div class="row top"><div><h1>销售分析</h1><small>2027 年第一季度　/　模拟数据 · 人民币</small></div>
-<div class="filters"><select id="month" aria-label="月份"><option value="">全部月份</option><option value="01">1 月</option><option value="02">2 月</option><option value="03">3 月</option></select>
-<select id="channel" aria-label="渠道"><option value="">全部渠道</option><option>官网</option><option>门店</option><option>小程序</option></select><button id="reset">重置</button></div></div>
-<p id="error" role="alert" hidden></p><div id="cards" aria-live="polite"></div>
-<div class="plots"><section><div class="row"><h2>销售趋势</h2><select id="metric" aria-label="趋势指标"><option>净销售额</option><option>销售额</option><option>退款额</option></select></div><div id="plot"></div></section>
-<section><h2>销售渠道分布</h2><div id="share"></div></section></div>
-<section id="detail"><div class="row"><h2>交易明细 <small id="count"></small></h2><button id="csv">↓　导出 CSV</button></div>
-<div id="tabs" class="row"><button>全部</button><button>销售</button><button>退款</button><button>跨期退款</button></div>
-<div id="list"></div><div class="row pager"><small id="summary" role="status"></small><button id="prev" aria-label="上一页">‹</button><span id="page"></span><button id="next" aria-label="下一页">›</button></div></section>
-<footer>澄数　/　销售分析　　 按事件发生日统计 · 北京时间</footer></main>
-<dialog aria-labelledby="heading"><form method="dialog"><button aria-label="关闭">×</button></form><div id="info"></div></dialog>
-<script src="input/data.js"></script><script src="ledger.js"></script><script src="app.js"></script></body></html>
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>折页工坊 · 成本结构</title><link rel=stylesheet href=style.css>
+<main><header><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden=true><path fill="#422549" d="M1 6l15 6v22L1 28zm18 6 16-6v22l-16 6z"/><path fill="#c85f34" d="M18 10L4 4l15-3 13 3Z"/></svg><strong>折页工坊</strong><small>管理会计　 /　 月度核算</small><span class=push>模拟账簿　·　CNY</span></header>
+<div class=title><h1>成本结构</h1><div class=months><button id=apr>2026 年 4 月</button><button id=may>5 月</button></div><button class=push id=rules>分摊试算 ↗</button></div>
+<div class=grid><section class=composition><div class=line><h2>费用构成</h2><span>按来源金额</span></div><div class=overview>
+<div class=ring><svg viewBox="0 0 240 240" id=pie role=img aria-label="四类费用占比"></svg><div><span>全月合计 / 元</span><strong id=sum></strong></div></div>
+<div id=legend></div></div></section>
+<section><div class=line><h2>部门分摊</h2><span id=balance></span></div><div id=bars></div><small>选择部门或费用类别，查看下方分录</small></section></div>
+<section class=records><div class=line><h2>分摊明细</h2><span id=filter></span><button id=clear>清除筛选</button><strong class=push id=sub></strong></div>
+<table><thead><tr><th>单号 / 项目</th><th>类别</th><th>来源金额</th><th>A 制版</th><th>B 印刷</th><th>C 装订</th><th>分配依据</th></tr></thead><tbody></tbody></table></section>
+<footer>金额单位为元，按单据逐分分配。试算仅用于演示，不改变账簿。</footer>
+<dialog><div class=line><h2 id=caption>分摊试算</h2><button class=push id=close>关闭 ×</button></div><p>先按权重向下取整，再按余数从大到小补分。余数相同时，部门编码靠前者优先。</p>
+<label>来源金额（分）<input id=amount type=number min=0></label>
+<div class=weights><label>C 装订<input id=C type=number></label><label>B 印刷<input id=B type=number></label><label>A 制版<input id=A type=number></label></div>
+<button id=example>载入等权样例</button> <button id=zero>零额样例</button><div id=result aria-live=polite></div><small>输入整数，金额上限 1 亿分，单项权重上限 10 万。此规则仅供模拟核算。</small></dialog></main>
+<script src=data.js></script><script src=book.js></script></html>
