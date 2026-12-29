@@ -1,16 +1,9 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>销售分析 · 澄数</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"></head>
-<body><a class="skip" href="#main">跳到主要内容</a>
-<header><div class="wrap row"><strong class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#5146dc"/><path d="M6 22L13 9l4 7 4-7 6 13H21l-2-5-3 6-3-6-2 5Z" fill="white"/></svg>澄数</strong><nav><a href="#main">销售概览</a><a href="#detail">交易明细</a></nav><button id="help">ⓘ　统计口径</button></div></header>
-<main class="wrap" id="main"><div class="row top"><div><h1>销售分析</h1><small>2027 年第一季度　/　模拟数据 · 人民币</small></div>
-<div class="filters"><select id="month" aria-label="月份"><option value="">全部月份</option><option value="01">1 月</option><option value="02">2 月</option><option value="03">3 月</option></select>
-<select id="channel" aria-label="渠道"><option value="">全部渠道</option><option>官网</option><option>门店</option><option>小程序</option></select><button id="reset">重置</button></div></div>
-<p id="error" role="alert" hidden></p><div id="cards" aria-live="polite"></div>
-<div class="plots"><section><div class="row"><h2>销售趋势</h2><select id="metric" aria-label="趋势指标"><option>净销售额</option><option>销售额</option><option>退款额</option></select></div><div id="plot"></div></section>
-<section><h2>销售渠道分布</h2><div id="share"></div></section></div>
-<section id="detail"><div class="row"><h2>交易明细 <small id="count"></small></h2><button id="csv">↓　导出 CSV</button></div>
-<div id="tabs" class="row"><button>全部</button><button>销售</button><button>退款</button><button>跨期退款</button></div>
-<div id="list"></div><div class="row pager"><small id="summary" role="status"></small><button id="prev" aria-label="上一页">‹</button><span id="page"></span><button id="next" aria-label="下一页">›</button></div></section>
-<footer>澄数　/　销售分析　　 按事件发生日统计 · 北京时间</footer></main>
-<dialog aria-labelledby="heading"><form method="dialog"><button aria-label="关闭">×</button></form><div id="info"></div></dialog>
-<script src="input/data.js"></script><script src="ledger.js"></script><script src="app.js"></script></body></html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>折页工具 · 帮助中心</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"></head>
+<body><header><b>◩　折页　<span>帮助中心</span></b><button class="contact">联系人工 ↗</button></header>
+<div id="home"><section><div class="hero"><svg viewBox="0 0 220 160" role="img" aria-label="放大镜下的文档"><g transform="rotate(-12 100 90)" stroke="#483898" stroke-width="4"><rect x="34" y="10" width="110" height="136" rx="14" fill="#fff"/><path d="M55 44h65M55 66h45M55 88h54M55 110h30"/><circle cx="135" cy="96" r="38" fill="#b5f5cf" fill-opacity=".88"/><path d="M161 124l26 28" stroke-width="13" stroke-linecap="round"/></g><path fill="#8660df" d="M186 5l6 19 19 6-19 6-6 19-6-19-19-6 19-6z"/></svg>
+<h1>有什么可以帮你？</h1><form id="search"><input type="search" aria-label="搜索文章" maxlength="80" placeholder="试试「开票」或「导出」"><button>搜索</button></form></div></section>
+<main><nav aria-label="文章分类"></nav><div><div class="line"><h2 aria-live="polite"></h2><button id="clear">清除条件</button></div><div id="list"></div></div></main></div>
+<article hidden><button id="back">← 返回列表</button><h1 tabindex="-1"></h1><div class="toc">本文目录　<a href="#step">操作步骤</a>　<a href="#fix">问题排查</a></div><h2 id="step" tabindex="-1">操作步骤</h2><p></p><h2 id="fix" tabindex="-1">问题排查</h2><p></p><footer>这篇文章有帮助吗？ <button>有帮助</button><button>没有</button><div role="status"></div></footer></article>
+<dialog><form id="support"><h2>联系人工 · 演示</h2><label>问题描述（请勿填写个人信息）<textarea required maxlength="300"></textarea></label><button>模拟发送</button><button type="button" id="close">关闭</button><output></output></form></dialog>
+<script src="input.js"></script><script src="app.js"></script></body></html>
