@@ -1,16 +1,13 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>销售分析 · 澄数</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"></head>
-<body><a class="skip" href="#main">跳到主要内容</a>
-<header><div class="wrap row"><strong class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#5146dc"/><path d="M6 22L13 9l4 7 4-7 6 13H21l-2-5-3 6-3-6-2 5Z" fill="white"/></svg>澄数</strong><nav><a href="#main">销售概览</a><a href="#detail">交易明细</a></nav><button id="help">ⓘ　统计口径</button></div></header>
-<main class="wrap" id="main"><div class="row top"><div><h1>销售分析</h1><small>2027 年第一季度　/　模拟数据 · 人民币</small></div>
-<div class="filters"><select id="month" aria-label="月份"><option value="">全部月份</option><option value="01">1 月</option><option value="02">2 月</option><option value="03">3 月</option></select>
-<select id="channel" aria-label="渠道"><option value="">全部渠道</option><option>官网</option><option>门店</option><option>小程序</option></select><button id="reset">重置</button></div></div>
-<p id="error" role="alert" hidden></p><div id="cards" aria-live="polite"></div>
-<div class="plots"><section><div class="row"><h2>销售趋势</h2><select id="metric" aria-label="趋势指标"><option>净销售额</option><option>销售额</option><option>退款额</option></select></div><div id="plot"></div></section>
-<section><h2>销售渠道分布</h2><div id="share"></div></section></div>
-<section id="detail"><div class="row"><h2>交易明细 <small id="count"></small></h2><button id="csv">↓　导出 CSV</button></div>
-<div id="tabs" class="row"><button>全部</button><button>销售</button><button>退款</button><button>跨期退款</button></div>
-<div id="list"></div><div class="row pager"><small id="summary" role="status"></small><button id="prev" aria-label="上一页">‹</button><span id="page"></span><button id="next" aria-label="下一页">›</button></div></section>
-<footer>澄数　/　销售分析　　 按事件发生日统计 · 北京时间</footer></main>
-<dialog aria-labelledby="heading"><form method="dialog"><button aria-label="关闭">×</button></form><div id="info"></div></dialog>
-<script src="input/data.js"></script><script src="ledger.js"></script><script src="app.js"></script></body></html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>浪印社 · 活动报名</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"></head>
+<body><header><b>≋ 浪印社</b><span>PRINT CLUB　 /　工作坊 07</span></header>
+<main><article><div class="poster"><small>VOL. 07　　SCREEN PRINTING</small><h1>把海印在布上</h1>
+<svg viewBox="0 0 620 208" role="img" aria-label="落日与交叠的丝网海浪"><defs><pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle r="1.5" cx="2" cy="2" fill="#ffae76"/></pattern></defs><circle fill="#ff622d" cx="453" cy="118" r="113"/><circle fill="url(#dots)" cx="453" cy="118" r="108"/>
+<g stroke="#fff6da" stroke-width="6" fill="none"><path d="M-10 60 Q78 8 164 67 T345 79 T515 90 T690 99"/><path d="M-10 70 Q78 18 164 77 T345 88 T515 99 T690 108"/><path d="M-10 80 Q78 28 164 87 T345 97 T515 108 T690 117"/><path d="M-10 90 Q78 38 164 97 T345 106 T515 117 T690 126"/><path d="M-10 100 Q78 48 164 107 T345 115 T515 126 T690 135"/><path d="M-10 110 Q78 58 164 117 T345 124 T515 135 T690 144"/><path d="M-10 120 Q78 68 164 127 T345 133 T515 144 T690 153"/><path d="M-10 130 Q78 78 164 137 T345 142 T515 153 T690 162"/><path d="M-10 140 Q78 88 164 147 T345 151 T515 162 T690 171"/><path d="M-10 150 Q78 98 164 157 T345 160 T515 171 T690 180"/><path d="M-10 160 Q78 108 164 167 T345 169 T515 180 T690 189"/><path d="M-10 170 Q78 118 164 177 T345 178 T515 189 T690 198"/><path d="M-10 180 Q78 128 164 187 T345 187 T515 198 T690 207"/><path d="M-10 190 Q78 138 164 197 T345 196 T515 207 T690 216"/><path d="M-10 200 Q78 148 164 207 T345 205 T515 216 T690 225"/><path d="M-10 210 Q78 158 164 217 T345 214 T515 225 T690 234"/><path d="M-10 220 Q78 168 164 227 T345 223 T515 234 T690 243"/></g><path fill="#fff6da" d="M215 17q18 0 25 10 10-13 29-11l-29 20zM115 3l22 7 22-6-22 14z"/></svg></div>
+<h2>丝网印刷体验课</h2><b id="meta"></b><p>从调一勺海蓝开始，练习套色与刮印。现场提供油墨、围裙和棉布袋，零基础也可以带走自己的作品。</p></article>
+<section><div class="line"><b>个人报名</b><small>本地演示</small></div><h2 id="seats"></h2><div id="bars"></div>
+<form novalidate><label for="code">参与者代号</label><input id="code" placeholder="如 A，仅限 1–8 位字母或数字" autocomplete="off" aria-describedby="err"><em id="err"></em>
+<label><input type="checkbox" id="ok" aria-describedby="tip"> 已知悉满员后自动候补，空位按顺序递补</label><em id="tip"></em>
+<button id="join"></button></form><p role="status" id="msg"></p></section>
+<aside><div class="line"><h2>名单管理 <small> / 演示</small></h2><button id="reset">↺ 重置名单</button></div><div class="lists"><div>已确认 <b id="n"></b><div id="yes"></div></div><div>候补顺序 <b id="m"></b><div id="wait"></div></div></div><button id="again" hidden></button><small>刷新保留本机名单 · 重置清空全部代号</small></aside></main>
+<script src="input.js"></script><script src="app.js"></script></body></html>
