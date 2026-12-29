@@ -1,16 +1,73 @@
-<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>销售分析 · 澄数</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"></head>
-<body><a class="skip" href="#main">跳到主要内容</a>
-<header><div class="wrap row"><strong class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#5146dc"/><path d="M6 22L13 9l4 7 4-7 6 13H21l-2-5-3 6-3-6-2 5Z" fill="white"/></svg>澄数</strong><nav><a href="#main">销售概览</a><a href="#detail">交易明细</a></nav><button id="help">ⓘ　统计口径</button></div></header>
-<main class="wrap" id="main"><div class="row top"><div><h1>销售分析</h1><small>2027 年第一季度　/　模拟数据 · 人民币</small></div>
-<div class="filters"><select id="month" aria-label="月份"><option value="">全部月份</option><option value="01">1 月</option><option value="02">2 月</option><option value="03">3 月</option></select>
-<select id="channel" aria-label="渠道"><option value="">全部渠道</option><option>官网</option><option>门店</option><option>小程序</option></select><button id="reset">重置</button></div></div>
-<p id="error" role="alert" hidden></p><div id="cards" aria-live="polite"></div>
-<div class="plots"><section><div class="row"><h2>销售趋势</h2><select id="metric" aria-label="趋势指标"><option>净销售额</option><option>销售额</option><option>退款额</option></select></div><div id="plot"></div></section>
-<section><h2>销售渠道分布</h2><div id="share"></div></section></div>
-<section id="detail"><div class="row"><h2>交易明细 <small id="count"></small></h2><button id="csv">↓　导出 CSV</button></div>
-<div id="tabs" class="row"><button>全部</button><button>销售</button><button>退款</button><button>跨期退款</button></div>
-<div id="list"></div><div class="row pager"><small id="summary" role="status"></small><button id="prev" aria-label="上一页">‹</button><span id="page"></span><button id="next" aria-label="下一页">›</button></div></section>
-<footer>澄数　/　销售分析　　 按事件发生日统计 · 北京时间</footer></main>
-<dialog aria-labelledby="heading"><form method="dialog"><button aria-label="关闭">×</button></form><div id="info"></div></dialog>
-<script src="input/data.js"></script><script src="ledger.js"></script><script src="app.js"></script></body></html>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>植录 · 标本同步</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#172f27;background:#102d28 radial-gradient(#325048 1px,transparent 1px) 0 0/20px 20px;font:15px/1.5 "Microsoft YaHei",sans-serif}
+main{width:min(900px,95%);margin:10vh auto;display:grid;grid-template-columns:1fr 420px;box-shadow:0 24px 80px #001a1666}
+section{padding:42px;background:#163d34;color:#eef9df}article{background:#f7f6ed;padding:36px 0;display:grid;justify-items:center}h1{font:normal 42px serif;margin:32px 0 12px}small,code{font:13px monospace;letter-spacing:2px}small{color:#cbef91}p{margin:0 0 26px;color:#c4dace}
+label{display:block;margin:14px 0 7px}select,button{font:inherit;color:inherit;padding:10px 14px;border-radius:6px;cursor:pointer}select{width:100%;background:#10332c;border:1px solid #63897c}button{background:#ceef89;color:#14352c;border:0;font-weight:bold}#start{margin-top:22px;width:100%}input{accent-color:#ceef89;width:100%}output{float:right}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ff983d;outline-offset:3px}
+#sheet,.head,aside{width:min(320px,92%)}.head,aside,.row{display:flex;align-items:center;justify-content:space-between}.head{border-bottom:2px solid;padding-bottom:14px;margin-bottom:20px}#plate{height:180px;background:#e3ebd7;position:relative;border-radius:8px;overflow:hidden}#plate svg{width:100%;height:100%}#profile{position:absolute;left:18px;top:29px}h2{font: bold 30px serif;margin:8px 0}em{font:italic 16px Georgia,serif}.row{height:60px;border-bottom:1px solid #d2d8ca}#sheet{position:relative;height:360px}#mask{position:absolute;inset:0;width:100%;height:100%}
+#beam{animation:sweep 1.45s infinite linear}@keyframes sweep{from{transform:translateX(-150px)}to{transform:translateX(330px)}}@media(prefers-reduced-motion:reduce){#beam{animation:none;display:none}}
+aside{height:60px;font-size:14px}#stamp{font:12px monospace;letter-spacing:1px;color:#486b59}#retry{padding:8px 16px}.empty{display:grid;place-items:center;height:100%;color:#517059}
+@media(max-width:800px){main{display:block;max-width:420px;margin:12px auto}section{padding:18px 24px}article{padding:18px 0 6px}h1{font-size:26px;margin:6px 0}p{display:none}label{margin:8px 0 4px}#start{margin-top:9px}.head{padding-bottom:9px;margin-bottom:10px}}
+</style>
+<main>
+<section><small>✳　HERBARIUM　 /　 07</small><h1>植录 · 标本同步</h1><p>选择模拟响应，观察标本资料如何载入。</p>
+<label for="scenario">响应脚本</label><select id="scenario"><option value="ok">成功 · 返回完整标本</option><option value="empty">空数据 · 无匹配标本</option><option value="fail">失败 · 重试可恢复</option><option value="late">失败 · 重试期间旧结果迟到</option></select>
+<label for="delay">请求延迟 <span style="float:right" id="time"></span></label><input id="delay" type="range" min="300" max="4500" step="100" value="1800"><button id="start">重新同步</button>
+</section>
+<article><div class="head"><strong>标本档案</strong><code id="num"></code></div>
+<div id="sheet" aria-busy="true"><div id="plate"></div><div class="row"></div><div class="row"></div><div class="row"></div></div>
+<aside><span role="status" aria-atomic="true" id="state"></span><button id="retry" hidden>重试</button></aside><div id="stamp"></div></article></main>
+<template id="skeleton"><svg id="mask" aria-hidden="true" focusable="false" viewBox="0 0 320 360" preserveAspectRatio="none">
+<defs><linearGradient id="shine"><stop stop-color="white" stop-opacity="0"/><stop offset=".5" stop-color="white" stop-opacity=".84"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+<g id="pair"><rect x="0" width="62" height="14" rx="7"/><rect x="198" width="122" height="14" rx="7"/></g>
+<mask id="slots"><g fill="white"><rect x="18" y="32" width="74" height="14" rx="6"/><rect x="18" y="64" width="112" height="30" rx="6"/><rect x="18" y="111" width="124" height="15" rx="6"/><ellipse cx="235" cy="90" rx="61" ry="74"/><use href="#pair" y="203"/><use href="#pair" y="263"/><use href="#pair" y="323"/></g></mask></defs>
+<g mask="url(#slots)"><rect width="320" height="360" fill="#c2d0bb"/><rect id="beam" width="146" height="360" fill="url(#shine)"/></g></svg></template>
+<template id="plant"><svg viewBox="0 0 320 180" aria-hidden="true" focusable="false">
+<circle cx="234" cy="90" r="74" fill="#f4f2c9"/>
+<defs><g id="leaf"><path d="M0 0Q-25-13-20-32T0-64Q32-36 20-18T0 0" fill="currentColor"/><path d="M0 0V-55M0-6L-17-32M0-12L15-37M0-25L-11-46" fill="none" stroke="#b6ce83"/></g></defs>
+<path d="M215 180Q246 96 238 54" fill="none" stroke="#364f24" stroke-width="3"/>
+<use href="#leaf" transform="translate(238 74) rotate(12)" color="#44794c"/><use href="#leaf" transform="translate(238 94) rotate(-53) scale(1.13)" color="#74974d"/><use href="#leaf" transform="translate(237 111) rotate(52) scale(1.18)" color="#185938"/><use href="#leaf" transform="translate(230 139) rotate(-64)" color="#245638"/><use href="#leaf" transform="translate(224 157) rotate(63)" color="#74974d"/></svg>
+<div id="profile"><code>NO. 017</code><h2>薄荷</h2><em>Mentha</em></div></template>
+<script>
+const $=id=>document.getElementById(id)
+let generation=0,failedMode
+const entries=[['采集区','溪谷 · B 组'],['生境','湿润林缘'],['保存方式','压制干燥']]
+function paint(mode){
+ $('sheet').dataset.mode=mode
+ const pending=mode==='loading'||mode==='retrying'
+ $('sheet').setAttribute('aria-busy',pending)
+ $('mask')?.remove()
+ $('plate').replaceChildren()
+ if(pending)$('sheet').append($('skeleton').content.cloneNode(true))
+ else if(mode==='ok')$('plate').append($('plant').content.cloneNode(true))
+ else $('plate').innerHTML='<div class="empty">'+(mode==='empty'?'此分区暂无记录':'同步中断，请重试')+'</div>'
+ document.querySelectorAll('.row').forEach((row,i)=>{
+ const [label,value]=entries[i]
+ row.innerHTML=pending?'':'<span>'+label+'</span><strong>'+(mode==='ok'?value:'—')+'</strong>'
+ })
+ $('retry').hidden=mode!=='fail'
+ $('num').textContent='REQ / '+String(generation).padStart(2,'0')
+ $('state').textContent={loading:'正在载入标本…',retrying:'正在重试…',ok:'✓　同步完成',fail:'连接失败',empty:'未找到标本'}[mode]
+}
+function settle(id,mode){
+ if(id!==generation){
+ $('stamp').textContent='已忽略过期响应 #'+id
+ return
+ }
+ paint(mode)
+}
+function request(retry=false){
+ const old=generation,id=++generation,ms=+$('delay').value
+ const mode=retry?'ok':$('scenario').value
+ $('stamp').textContent='本地模拟 · '+ms+' ms'
+ if(retry&&failedMode==='late')setTimeout(()=>settle(old,'ok'),ms/2)
+ failedMode=mode
+ paint(retry?'retrying':'loading')
+ setTimeout(()=>settle(id,mode==='late'?'fail':mode),ms)
+}
+$('start').onclick=()=>request()
+$('retry').onclick=()=>{$('start').focus({preventScroll:true});request(true)}
+$('delay').oninput=()=>{$('time').textContent=$('delay').value+' ms'}
+if(location.hash==='#late')$('scenario').value='late'
+$('delay').oninput();request()
+</script></html>
