@@ -1,16 +1,25 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>销售分析 · 澄数</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"></head>
-<body><a class="skip" href="#main">跳到主要内容</a>
-<header><div class="wrap row"><strong class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#5146dc"/><path d="M6 22L13 9l4 7 4-7 6 13H21l-2-5-3 6-3-6-2 5Z" fill="white"/></svg>澄数</strong><nav><a href="#main">销售概览</a><a href="#detail">交易明细</a></nav><button id="help">ⓘ　统计口径</button></div></header>
-<main class="wrap" id="main"><div class="row top"><div><h1>销售分析</h1><small>2027 年第一季度　/　模拟数据 · 人民币</small></div>
-<div class="filters"><select id="month" aria-label="月份"><option value="">全部月份</option><option value="01">1 月</option><option value="02">2 月</option><option value="03">3 月</option></select>
-<select id="channel" aria-label="渠道"><option value="">全部渠道</option><option>官网</option><option>门店</option><option>小程序</option></select><button id="reset">重置</button></div></div>
-<p id="error" role="alert" hidden></p><div id="cards" aria-live="polite"></div>
-<div class="plots"><section><div class="row"><h2>销售趋势</h2><select id="metric" aria-label="趋势指标"><option>净销售额</option><option>销售额</option><option>退款额</option></select></div><div id="plot"></div></section>
-<section><h2>销售渠道分布</h2><div id="share"></div></section></div>
-<section id="detail"><div class="row"><h2>交易明细 <small id="count"></small></h2><button id="csv">↓　导出 CSV</button></div>
-<div id="tabs" class="row"><button>全部</button><button>销售</button><button>退款</button><button>跨期退款</button></div>
-<div id="list"></div><div class="row pager"><small id="summary" role="status"></small><button id="prev" aria-label="上一页">‹</button><span id="page"></span><button id="next" aria-label="下一页">›</button></div></section>
-<footer>澄数　/　销售分析　　 按事件发生日统计 · 北京时间</footer></main>
-<dialog aria-labelledby="heading"><form method="dialog"><button aria-label="关闭">×</button></form><div id="info"></div></dialog>
-<script src="input/data.js"></script><script src="ledger.js"></script><script src="app.js"></script></body></html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>弧序 L01 · 模块化桌面灯发布页</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"></head>
+<body><header><b>◒　弧序　/　ARC</b><nav><a href="#spec">规格对比</a><a href="#faq">常见问题</a></nav></header>
+<main><section><figure><small id="tag"></small><svg role="img" viewBox="0 0 620 560"><defs>
+<linearGradient id="metal"><stop stop-color="#555857"/><stop offset=".21" stop-color="#f9f9f4"/><stop offset=".5" stop-color="#a6a8a2"/><stop offset="1" stop-color="#353635"/></linearGradient>
+<linearGradient id="cap" x2=".28" y2="1"><stop stop-color="#fff"/><stop offset=".42" stop-color="#a3a7a1"/><stop offset=".56" stop-color="#555a59"/><stop offset="1" stop-color="#17191a"/></linearGradient>
+<linearGradient id="beam" x2="0" y2="1"><stop stop-color="#fff9ce" stop-opacity=".32"/><stop offset="1" stop-color="#fff8cf" stop-opacity="0"/></linearGradient>
+<radialGradient id="pool"><stop stop-color="#f8e9be" stop-opacity=".6"/><stop offset="1" stop-color="#ffe8ac" stop-opacity="0"/></radialGradient>
+<filter id="soft" x="-50%" y="-100%" width="200%" height="300%"><feGaussianBlur stdDeviation="9"/></filter></defs>
+<ellipse cx="307" cy="462" rx="320" ry="82" fill="url(#pool)"/>
+<ellipse cx="355" cy="477" rx="162" ry="28" fill="#000" filter="url(#soft)"/>
+<ellipse cx="344" cy="462" rx="116" ry="29" fill="url(#metal)"/><ellipse cx="344" cy="454" rx="116" ry="28" fill="url(#cap)"/>
+<rect x="337" y="125" width="17" height="327" rx="8" fill="url(#metal)"/>
+<g id="dial"><ellipse cx="291" cy="461" rx="14" ry="6" fill="#191a1d"/><rect x="277" y="448" width="28" height="12" fill="url(#metal)"/><ellipse cx="291" cy="448" rx="14" ry="5" fill="#dcfe72"/></g>
+<g id="lamp"><path d="M153 192L454 110 552 459 32 466Z" fill="url(#beam)"/>
+<g transform="rotate(-14 310 150)"><rect x="134" y="126" width="350" height="42" rx="21" fill="url(#cap)"/><rect x="140" y="145" width="340" height="24" rx="12" fill="#272a2a"/><rect x="150" y="152" width="320" height="14" rx="7" fill="#fff7b2" filter="url(#soft)"/><rect x="150" y="152" width="320" height="12" rx="6" fill="#fffce6"/><path id="strip" d="M170 136H448" stroke="#d6ff57" stroke-width="4"/></g></g></svg><figcaption>01　/　模块化灯头　 ·　效果示意</figcaption></figure>
+<div class="config"><small>新品发布　 /　虚构产品</small><h1>弧序 L01</h1><p>从床头一页书，到铺满桌面的草图。<br>用一根细灯杆，托住刚刚好的光。</p>
+<h2>01　选择型号</h2><div id="models"><button>基础版</button><button>专业版</button></div>
+<h2>02　灯头尺寸</h2><div id="sizes"><button>小号 · 32 cm</button><button aria-describedby="note">大号 · 48 cm</button></div>
+<p id="note" role="status"></p><h3 id="price"></h3></div></section>
+<article id="spec"><h2>规格对比</h2><table><thead><tr><th>型号</th><th>宽度</th><th>功率</th><th>调光</th><th>价格</th></tr></thead><tbody></tbody></table></article>
+<article id="faq"><h2>常见问题</h2></article></main>
+<footer><span id="summary"></span><button id="book">演示预约 ↗</button></footer>
+<dialog><form method="dialog"><h2>预约体验</h2><p id="order"></p><label>体验时段<select required><option value="">请选择时段</option><option>上午 10:00</option><option>下午 15:00</option></select></label><p>仅在本机演示，不发送任何信息。</p><button id="send">确认预约</button><button type="button" id="close">关闭</button><output></output></form></dialog>
+<script src="input.js"></script><script src="app.js"></script></body></html>
