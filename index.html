@@ -1,16 +1,85 @@
-<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>销售分析 · 澄数</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"></head>
-<body><a class="skip" href="#main">跳到主要内容</a>
-<header><div class="wrap row"><strong class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#5146dc"/><path d="M6 22L13 9l4 7 4-7 6 13H21l-2-5-3 6-3-6-2 5Z" fill="white"/></svg>澄数</strong><nav><a href="#main">销售概览</a><a href="#detail">交易明细</a></nav><button id="help">ⓘ　统计口径</button></div></header>
-<main class="wrap" id="main"><div class="row top"><div><h1>销售分析</h1><small>2027 年第一季度　/　模拟数据 · 人民币</small></div>
-<div class="filters"><select id="month" aria-label="月份"><option value="">全部月份</option><option value="01">1 月</option><option value="02">2 月</option><option value="03">3 月</option></select>
-<select id="channel" aria-label="渠道"><option value="">全部渠道</option><option>官网</option><option>门店</option><option>小程序</option></select><button id="reset">重置</button></div></div>
-<p id="error" role="alert" hidden></p><div id="cards" aria-live="polite"></div>
-<div class="plots"><section><div class="row"><h2>销售趋势</h2><select id="metric" aria-label="趋势指标"><option>净销售额</option><option>销售额</option><option>退款额</option></select></div><div id="plot"></div></section>
-<section><h2>销售渠道分布</h2><div id="share"></div></section></div>
-<section id="detail"><div class="row"><h2>交易明细 <small id="count"></small></h2><button id="csv">↓　导出 CSV</button></div>
-<div id="tabs" class="row"><button>全部</button><button>销售</button><button>退款</button><button>跨期退款</button></div>
-<div id="list"></div><div class="row pager"><small id="summary" role="status"></small><button id="prev" aria-label="上一页">‹</button><span id="page"></span><button id="next" aria-label="下一页">›</button></div></section>
-<footer>澄数　/　销售分析　　 按事件发生日统计 · 北京时间</footer></main>
-<dialog aria-labelledby="heading"><form method="dialog"><button aria-label="关闭">×</button></form><div id="info"></div></dialog>
-<script src="input/data.js"></script><script src="ledger.js"></script><script src="app.js"></script></body></html>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>山径手记 · 三段徒步</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f5f2e8;color:#183e35;font:16px/1.65 "Microsoft YaHei",sans-serif;width:min(1070px,90%)}
+header,footer,nav,.line{display:flex;align-items:center;justify-content:space-between}header,footer{padding:22px 0;border-bottom:1px solid #a9b6a6;letter-spacing:2px}footer{border-top:1px solid #a9b6a6;border-bottom:none;font-size:12px}main{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:8%;margin:5vh auto}
+#card{touch-action:pan-y pinch-zoom;cursor:grab;user-select:none;overflow:hidden;border-radius:22px;background:#193e36}svg{display:block}#art{width:100%;transition:transform .24s}small,b,footer{font-family:monospace}small{letter-spacing:2px}h1{font: bold clamp(36px,4vw,62px)/1.2 SimSun,serif;margin:20px 0}p{min-height:4em;color:#4c6258}button{border:none;font:inherit;background:transparent;color:inherit;padding:10px;cursor:pointer}button:focus-visible,#card:focus-visible{outline:3px solid #bf5114;outline-offset:3px}nav button{background:#183e35;color:white;border-radius:30px;width:45%}button:disabled{opacity:.42;cursor:default}i{height:5px;flex:1;background:#d4d9cb}i.on{background:#d45b29}.bar{display:flex;gap:7px;margin:24px 0}.line{margin-top:32px;border-top:1px solid #b6bfb0;padding-top:18px;font-size:14px}.hand{animation:slide 2.3s infinite}@keyframes slide{0%,15%{transform:translateX(0)}65%,100%{transform:translateX(-60px)}}.off .hand{animation:none}#pause{text-decoration:underline}
+@media(prefers-reduced-motion:reduce){.hand{animation:none}#art{transition:none}}
+@media(max-width:760px){body{max-width:490px}main{display:block;margin:18px auto}header{padding:13px 0;font-size:14px}#card{margin-bottom:18px}#art{height:auto}h1{margin:8px 0}p{min-height:0;margin:8px 0}.bar,.line{margin:16px 0}.line{padding-top:10px}footer{letter-spacing:0}}
+</style>
+<header><strong>◢◤　山径手记</strong><small>TRAIL / 03</small></header>
+<main><div id="card" tabindex="0" role="group" aria-label="徒步插画，可横滑或按左右键">
+<svg id="art" viewBox="0 0 500 540" aria-hidden="true">
+<defs><path id="tree" d="M0 0l-16 39 8 -2 -17 32 11 -3 -17 31h62L14 66l11 3 -17 -32 8 2Z"/></defs><g id="scene"></g>
+</svg></div>
+<section><div aria-live="polite"><div class="line" style="border:0;margin:0;padding:0"><small id="stage"></small><b id="km"></b></div><h1 id="title"></h1><p id="desc"></p></div>
+<div class="bar"><i></i><i></i><i></i></div>
+<nav><button id="prev">←　上一张</button><button id="next">下一张　→</button></nav>
+<div class="line"><svg width="106" height="64" viewBox="0 0 106 64" aria-hidden="true"><path d="M84 13H7m9-8-9 8 9 8" fill="none" stroke="#183e35" stroke-dasharray="4 2" stroke-width="2"/><g class="hand"><circle cx="78" cy="13" r="12" fill="#eb956a"/><path d="M75 34V13q4-6 7 0v12q5-4 8 1 6-2 7 3 8-1 6 9l-4 18H80L65 34q-1-7 10 0Z" stroke="#183e35" stroke-width="2" fill="#fff9e7"/></g></svg><span id="hint"></span><button id="pause">停止引导</button></div>
+</section></main><footer>步道指南　/　沿途三景 <span>也可使用键盘 ← →</span></footer>
+<script>
+const $=id=>document.getElementById(id), card=$('card'), art=$('art')
+const steps=[
+['松林启程','0.0','从林口的橙色路标出发，穿过晨雾里的冷杉林。沿溪向上，找到第一处开阔的山口。','#f2c581','#fffcce','#9dab83','#52867a','#214f45','#112f2e'],
+['湖畔小憩','2.4','走到湖岸的木栈道，停下来补水。抬头望向对岸，顺着雪峰右侧的山脊辨认下一段路。','#9cdbdd','#fff3b7','#6b9ca3','#396378','#206b75','#123945'],
+['峰顶暮色','4.8','抵达观景台，在最后一道霞光里回望来路。趁天色尚亮，沿原路下山。','#ed977a','#ffdb91','#b26569','#714361','#412f51','#221f36']]
+let index=0, drag=null
+function render(n){
+ index=Math.min(2,Math.max(0,n))
+ const [name,km,copy,sky,sun,far,mid,near,ink]=steps[index]
+ card.dataset.index=index
+ $('stage').textContent='STAGE  0'+(index+1)+' / 03'
+ $('km').textContent=km+' KM'
+ $('title').textContent=name
+ $('desc').textContent=copy
+ document.querySelectorAll('i').forEach((e,k)=>e.classList.toggle('on',k===index))
+ $('prev').disabled=!index
+ $('next').disabled=index===2
+ $('hint').textContent=index===2?'右滑返回':'左滑继续'
+ document.querySelector('.line svg').style.transform=index===2?'scaleX(-1)':''
+ const forest=(count,y,c,s)=>Array.from({length:count},(_,i)=>'<use href="#tree" fill="'+c+'" transform="translate('+i*500/(count-1)+' '+(y+Math.sin(i*2)*16)+') scale('+(s*(.7+i%4/8))+')"/>').join('')
+ $('scene').innerHTML=`<rect width="500" height="540" fill="${sky}"/><circle cx="${[334,152,255][index]}" cy="${[128,112,204][index]}" r="${index===2?105:64}" fill="${sun}"/>
+ <path d="M0 272L105 140 170 188 270 77 413 218 460 151 500 190V540H0" fill="${far}"/>
+ <path fill="#fff6d8" d="M202 153L270 77 349 155 297 126 303 151 259 109 239 155 244 126Z"/>
+ <path fill="${mid}" d="M0 155L189 286 319 192 403 254 500 212V540H0"/>
+ <path fill="${near}" d="M0 252Q219 400 500 233V540H0"/>
+ <path stroke="${ink}" stroke-width="3" fill="none" d="M64 81q11-2 17 6 4-9 15-10m5-13q9 0 12 5 4-6 12-7"/>
+ ${[forest(24,268,near,.88)+'<path fill="#f3c689" d="M244 320Q426 350 287 407T389 540H142Q72 465 230 411T244 320"/>'+forest(5,361,ink,2.5).replace(/<use [^>]*translate\(250 [^>]*>/,''),
+ '<path fill="#65bfc2" d="M0 306H500V540H0Z"/><path stroke="#e8f7de" stroke-width="4" d="M74 320h94m-64 13h92m113 36h156M31 421h178m65-28h87"/><path fill="'+ink+'" d="M334 400l139 140H208l83-140Z"/><path stroke="#cf9160" stroke-width="8" d="M286 415h60m-74 21h95m-116 28h144m-163 33h194"/>',
+ '<path fill="'+ink+'" d="M0 510L138 376 236 324 308 345 500 509V540H0"/><path stroke="#ffedba" stroke-width="5" d="M242 324V219"/><path fill="#ff622d" d="M245 218l84 21-84 18Z"/>'][index]}
+ <rect x="14" y="486" width="164" height="36" rx="18" fill="#12332f"/><text x="26" y="510" fill="white" font-family="monospace" letter-spacing="4">0${index+1} / ${['FOREST','LAKE','SUMMIT'][index]}</text>`
+}
+function reset(){drag=null;art.style.transition='';art.style.transform=''}
+function go(d){const btn=document.activeElement;reset();render(index+d);if(btn.disabled)card.focus({preventScroll:true})}
+$('prev').onclick=()=>go(-1)
+$('next').onclick=()=>go(1)
+window.onkeydown=e=>{if(!e.altKey&&!e.ctrlKey&&!e.metaKey&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();go(e.key==='ArrowLeft'?-1:1)}}
+card.onpointerdown=e=>{
+ if(drag||e.button!==0||!e.isPrimary)return
+ drag={x:e.clientX,y:e.clientY,id:e.pointerId}
+ if(card.hasPointerCapture(e.pointerId)===false&&e.isTrusted)card.setPointerCapture(e.pointerId)
+}
+card.onpointermove=e=>{
+ if(drag?.id!==e.pointerId)return
+ const dx=e.clientX-drag.x
+ art.style.transition='none'
+ art.style.transform='translateX('+(Math.abs(dx)>Math.abs(e.clientY-drag.y)?Math.max(-40,Math.min(40,dx*.4)):0)+'px)'
+}
+card.onpointerup=e=>{
+ if(drag?.id!==e.pointerId)return
+ const x=e.clientX-drag.x,y=e.clientY-drag.y
+ if(Math.abs(x)>=48&&Math.abs(x)>Math.abs(y))go(-Math.sign(x))
+ else reset()
+}
+card.onpointercancel=card.onlostpointercapture=e=>{if(drag?.id===e.pointerId)reset()}
+window.onblur=reset
+const pref=matchMedia('(prefers-reduced-motion: reduce)')
+let stopped=false
+function motion(){
+ document.body.classList.toggle('off',stopped||pref.matches)
+ $('pause').disabled=pref.matches
+ $('pause').textContent=pref.matches?'静态提示':stopped?'播放引导':'停止引导'
+}
+$('pause').onclick=()=>{stopped=!stopped;motion()}
+pref.onchange=motion
+motion();render(0)
+</script></html>
