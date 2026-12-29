@@ -1,16 +1,27 @@
-<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>销售分析 · 澄数</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"></head>
-<body><a class="skip" href="#main">跳到主要内容</a>
-<header><div class="wrap row"><strong class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#5146dc"/><path d="M6 22L13 9l4 7 4-7 6 13H21l-2-5-3 6-3-6-2 5Z" fill="white"/></svg>澄数</strong><nav><a href="#main">销售概览</a><a href="#detail">交易明细</a></nav><button id="help">ⓘ　统计口径</button></div></header>
-<main class="wrap" id="main"><div class="row top"><div><h1>销售分析</h1><small>2027 年第一季度　/　模拟数据 · 人民币</small></div>
-<div class="filters"><select id="month" aria-label="月份"><option value="">全部月份</option><option value="01">1 月</option><option value="02">2 月</option><option value="03">3 月</option></select>
-<select id="channel" aria-label="渠道"><option value="">全部渠道</option><option>官网</option><option>门店</option><option>小程序</option></select><button id="reset">重置</button></div></div>
-<p id="error" role="alert" hidden></p><div id="cards" aria-live="polite"></div>
-<div class="plots"><section><div class="row"><h2>销售趋势</h2><select id="metric" aria-label="趋势指标"><option>净销售额</option><option>销售额</option><option>退款额</option></select></div><div id="plot"></div></section>
-<section><h2>销售渠道分布</h2><div id="share"></div></section></div>
-<section id="detail"><div class="row"><h2>交易明细 <small id="count"></small></h2><button id="csv">↓　导出 CSV</button></div>
-<div id="tabs" class="row"><button>全部</button><button>销售</button><button>退款</button><button>跨期退款</button></div>
-<div id="list"></div><div class="row pager"><small id="summary" role="status"></small><button id="prev" aria-label="上一页">‹</button><span id="page"></span><button id="next" aria-label="下一页">›</button></div></section>
-<footer>澄数　/　销售分析　　 按事件发生日统计 · 北京时间</footer></main>
-<dialog aria-labelledby="heading"><form method="dialog"><button aria-label="关闭">×</button></form><div id="info"></div></dialog>
-<script src="input/data.js"></script><script src="ledger.js"></script><script src="app.js"></script></body></html>
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>北港 · 分拣监控</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080f1c;color:#eaf4ff;font:14px "Microsoft YaHei",sans-serif;--mint:#54edd0;--line:#233349}main{width:min(94%,1340px);margin:auto;padding-bottom:24px}
+header,nav,.row,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{padding:23px 0}h1,h2{margin:0;font-size:21px}h2{font-size:16px}small,footer,th,.dim{color:#9aaec7;font-size:13px;font-weight:400}b,output,td{font-family:Consolas,monospace}b{font-size:19px}i{font-style:normal;color:var(--mint)}.push{margin-left:auto}
+nav,section{background:#101b2b;border:1px solid var(--line);border-radius:14px;padding:20px 24px}nav{padding:13px 18px;gap:9px}button,select{background:#19283e;color:inherit;border:1px solid #324661;padding:9px 15px;border-radius:7px;font:inherit;cursor:pointer}button:hover,select:hover{border-color:var(--mint)}:focus-visible{outline:3px solid #ffcf74;outline-offset:2px}button:disabled{opacity:.48;cursor:default}#play{background:var(--mint);color:#05201f;font-weight:bold;min-width:87px}
+.grid{display:grid;grid-template-columns:2.25fr 1fr;gap:16px;margin:16px 0}section{min-width:0}#total{display:inline-block;font-size:clamp(46px,5vw,68px);font-weight:bold;line-height:1.2;letter-spacing:-2px}#chart{display:block;width:100%;height:189px;margin-top:10px}#status{padding:6px 12px;border-radius:30px;background:#18283b;color:var(--mint)}.stats{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:15px}.stats b{display:block;margin-top:5px;font-size:24px}.belt{width:100%;height:112px;display:block;margin:14px auto;background:radial-gradient(ellipse,#19365a,transparent 72%)}progress{width:100%;height:6px;accent-color:var(--mint);margin-top:13px}table{width:100%;border-collapse:collapse;text-align:right;margin-top:10px}td,th{padding:7px;border-top:1px solid var(--line)}td:first-child,th:first-child{text-align:left}td:last-child{color:var(--mint);font-family:inherit}footer{padding-top:14px}#note{color:#ffcf74}#rate{color:var(--mint);font-size:28px}
+@media(max-width:850px){.grid{grid-template-columns:1fr}section,nav{padding:15px}header{gap:8px;padding:16px 0}h1{font-size:18px}header small,nav small{display:none}nav .push{margin-left:0}nav{gap:8px}button,select{padding:10px 11px}#mode{flex:1}#chart{height:156px}.belt{height:85px}td,th{padding:8px 2px;font-size:12px}.row{gap:6px}#rate{font-size:21px;margin-right:25px}#status{font-size:12px}footer{font-size:11px}}
+</style>
+<main><header><svg width="34" height="34" viewBox="0 0 36 36" fill="#54edd0"><path d="M1 10L18 1l17 9-17 9zM1 15l17 9 17-9v7l-17 9-17-9z"/></svg><h1>北港分拣中心</h1><small> /　出库监控　 ·　LINE 07</small><span id=status class=push role=status></span></header>
+<nav><small>本地回放</small><select id=mode aria-label="场景"><option>晚班分拣 · 120 秒</option><option>乱序与断线</option><option>缓冲压力</option></select><select id=speed aria-label="倍速"><option>1×</option><option>2×</option><option>4×</option><option>16×</option></select><small class=push id=note></small><button id=play></button><button id=step>单步</button><button id=link></button><button id=reset>重置</button></nav>
+<div class=grid><section><div class=row><h2>累计出库</h2><small>件</small><small class=push>当前速率 · 件/秒</small></div>
+<div class=row><output id=total></output><b class=push id=rate></b></div>
+<div class=row><i>━ 每秒出库</i><small>最近 30 个业务秒</small><small class=push id=peak></small></div>
+<svg id=chart role=img aria-label="每秒出库件数趋势"></svg></section>
+<section><div class=row><h2>传输链路</h2><b class=push id=clock></b></div>
+<svg class=belt viewBox="0 0 340 120" aria-label="分拣输送带示意" role=img>
+<defs><g id=box stroke="#0d2136" stroke-width="1.5"><path fill="#9ff7e6" d="M0 16L30 1l30 15-30 15Z"/><path fill="#3bc5af" d="M0 16l30 15v34L0 50Z"/><path fill="#188c8c" d="M30 31l30-15v34L30 65Z"/><path stroke="white" stroke-width="6" fill="none" d="M15 9l30 15v13"/><path stroke="#155769" d="M6 40l10 5m-10-1l10 5"/></g></defs>
+<path fill="#233d60" stroke="#5d83aa" d="M5 68L255 39l80 34-250 40-80-32Z"/><path fill="#355879" stroke="#7598be" d="M5 68L255 30l80 33-250 39Z"/>
+<path stroke="#8aaff1" stroke-width="3" d="M112 52l78 33M28 66l76 32M205 40l76 31"/>
+<use href="#box" x="46" y="28"/><use href="#box" x="139" y="15"/><use href="#box" x="229" y="1"/>
+<path id=lamp stroke="#54edd0" stroke-width="3" d="M105 106l33-5m6-1 33-5m6-1 33-5"/></svg>
+<div class=row><small id=progress></small><small class=push>输入进度</small></div><progress id=bar></progress>
+<div class=stats><small>连续游标<b id=cursor></b></small><small>缓冲 / 200<b id=buffer></b></small><small>去重拦截<b id=dups></b></small><small>下一序号<b id=next></b></small></div></section></div>
+<section><div class=row><h2>事件流水</h2><small>最新 5 次输入</small><small class=push id=detail></small></div>
+<table><thead><tr><th>事件 ID</th><th>序号</th><th>件数</th><th>本次入账</th><th>累计</th><th>处理</th></tr></thead><tbody></tbody></table></section>
+<footer>模拟数据　/　仅连续事件入账<span class=push>断线保留游标与缓冲 · 重置清空</span></footer></main><script src=events.js></script><script src=monitor.js></script></html>
+
