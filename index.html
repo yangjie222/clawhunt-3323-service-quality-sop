@@ -1,16 +1,95 @@
-<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>销售分析 · 澄数</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"></head>
-<body><a class="skip" href="#main">跳到主要内容</a>
-<header><div class="wrap row"><strong class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#5146dc"/><path d="M6 22L13 9l4 7 4-7 6 13H21l-2-5-3 6-3-6-2 5Z" fill="white"/></svg>澄数</strong><nav><a href="#main">销售概览</a><a href="#detail">交易明细</a></nav><button id="help">ⓘ　统计口径</button></div></header>
-<main class="wrap" id="main"><div class="row top"><div><h1>销售分析</h1><small>2027 年第一季度　/　模拟数据 · 人民币</small></div>
-<div class="filters"><select id="month" aria-label="月份"><option value="">全部月份</option><option value="01">1 月</option><option value="02">2 月</option><option value="03">3 月</option></select>
-<select id="channel" aria-label="渠道"><option value="">全部渠道</option><option>官网</option><option>门店</option><option>小程序</option></select><button id="reset">重置</button></div></div>
-<p id="error" role="alert" hidden></p><div id="cards" aria-live="polite"></div>
-<div class="plots"><section><div class="row"><h2>销售趋势</h2><select id="metric" aria-label="趋势指标"><option>净销售额</option><option>销售额</option><option>退款额</option></select></div><div id="plot"></div></section>
-<section><h2>销售渠道分布</h2><div id="share"></div></section></div>
-<section id="detail"><div class="row"><h2>交易明细 <small id="count"></small></h2><button id="csv">↓　导出 CSV</button></div>
-<div id="tabs" class="row"><button>全部</button><button>销售</button><button>退款</button><button>跨期退款</button></div>
-<div id="list"></div><div class="row pager"><small id="summary" role="status"></small><button id="prev" aria-label="上一页">‹</button><span id="page"></span><button id="next" aria-label="下一页">›</button></div></section>
-<footer>澄数　/　销售分析　　 按事件发生日统计 · 北京时间</footer></main>
-<dialog aria-labelledby="heading"><form method="dialog"><button aria-label="关闭">×</button></form><div id="info"></div></dialog>
-<script src="input/data.js"></script><script src="ledger.js"></script><script src="app.js"></script></body></html>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>环线 · 分区到站率</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef1fa;color:#121d40;font:16px/1.5 "Microsoft YaHei",sans-serif}header{background:#243fbd;color:white;padding:22px 5%;letter-spacing:2px}main{width:min(1060px,92%);margin:5vh auto}.flex,header,.controls,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}h1{font-size:clamp(28px,4vw,46px);margin:0}small,output{font:14px monospace}p{color:#4b5b85;margin:6px 0 22px}section{background:white;border:1px solid #d7dbeb;box-shadow:0 12px 36px #202f700a;border-radius:18px;overflow:hidden}.controls{padding:22px 32px;border-bottom:1px solid #dddfee}button{font:inherit;background:#edf0fa;border:0;border-radius:8px;padding:10px 19px;color:#273969;cursor:pointer}button[aria-pressed=true]{background:#253fc2;color:white}button:focus-visible,input:focus-visible{outline:3px solid #e66615;outline-offset:3px}#grid{display:grid;grid-template-columns:1fr 240px;padding:22px;gap:16px}svg{width:100%;margin:auto;overflow:visible;font:18px sans-serif;fill:#344676}aside{background:#132253;color:white;border-radius:13px;padding:28px 24px;align-self:stretch}aside small{color:#abc0ff}h2{margin:14px 0 0;font-size:22px}strong{display:block;font: bold 58px/1.3 Arial;color:#a6f0de}#compare{border-top:1px solid #526092;margin-top:16px;padding-top:12px}#compare div{margin-top:8px}footer{padding:17px 28px;border-top:1px solid #dddfee;font-size:14px;flex-wrap:wrap}label{display:flex;align-items:center;gap:6px;cursor:pointer}input{accent-color:#253fc2}input[type=range]{flex:1;min-width:88px}output{width:48px}g[data-id]{cursor:pointer}g[data-id]:focus{outline:none}g[data-id]:focus-visible .hit{stroke:#e66615;stroke-width:3}#status{color:#4b5b85;font-size:14px;min-width:100px}
+@media(max-width:780px){main{margin:22px auto}header{font-size:14px;padding:16px}button{padding:10px 9px;font-size:14px}.controls{padding:14px 10px;gap:5px}#grid{display:block;padding:14px 8px}aside{padding:16px;display:grid;grid-template-columns:1fr 1fr;align-items:center;margin:12px 5px 0}strong{font-size:38px}h2{margin:4px 0 0;font-size:17px}#compare{margin:0;border:0;border-left:1px solid #526092;padding:0 0 0 14px}#compare div{margin:4px 0;font-size:14px}footer{padding:14px;gap:8px}#status{width:100%}p{font-size:14px;margin-bottom:16px}svg{font-size:23px}}
+</style>
+<header><b>◎　环线运营观察</b><small>LINE 08　/　模拟</small></header>
+<main><h1>分区准点到站率</h1><p>按周查看准点班次占比，选择分区对照三周记录。</p>
+<section><div class="controls"><div id="weeks" role="group" aria-label="周次"><button>第1周</button> <button>第2周</button> <button>第3周</button></div>
+<div id="views" role="group" aria-label="图形"><button>▥ 柱状</button> <button>⌁ 折线</button></div></div>
+<div id="grid"><svg id="plot" viewBox="0 0 640 348" role="group" aria-label="横轴准点率百分比，纵轴为分区">
+<g id="axis"></g><g id="bars"></g><polyline id="line" fill="none" stroke="#2446d4" stroke-width="5" stroke-linejoin="round" pointer-events="none"/><g id="marks"></g>
+</svg><aside><div><small id="detail"></small><h2 id="area"></h2><strong id="value"></strong></div><div id="compare"></div></aside></div>
+<footer><label><input type="checkbox" id="manual">手动进度</label><input id="clock" type="range" min="0" max="100" step="1" value="100" aria-label="过渡百分比" disabled><span id="percentage" style="width:48px">100%</span><span role="status" id="status"></span></footer></section></main>
+<script>
+const $=id=>document.getElementById(id)
+const rows=[['north','北区',20,80,30],['east','东区',65,40,75],['south','南区',60,60,60],['west','西区',45,70,50]]
+const svg=(parent,tag,attrs,text='')=>{
+ const el=document.createElementNS('http://www.w3.org/2000/svg',tag)
+ for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v)
+ el.textContent=text;parent.append(el);return el
+}
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+let week=0,view=0,selected=0,progress=1,frame=0,started=0
+const target=()=>[...rows.map(r=>r[2+week]),view]
+let current=target(),from=current.slice()
+for(let k=0;k<=100;k+=25){
+ const x=82+4.6*k
+ svg($('axis'),'path',{d:'M'+x+' 12V295',stroke:'#d7deef','stroke-dasharray':k?'5 5':'none'})
+ svg($('axis'),'text',{x,y:331,'text-anchor':'middle'},k+'%')
+}
+const nodes=rows.map(([id,name],i)=>{
+ const y=46+i*70
+ const bar=svg($('bars'),'rect',{id:'bar-'+id,x:82,rx:6})
+ const g=svg($('marks'),'g',{id,'data-id':id,role:'button',tabindex:0})
+ svg(g,'text',{x:8,y:y+8},name)
+ const dot=svg(g,'circle',{cy:y,r:9,stroke:'white','stroke-width':3})
+ const label=svg(g,'text',{y:y+8,'font-weight':700,'font-size':21})
+ svg(g,'rect',{x:0,y:y-31,width:636,height:62,fill:'transparent',class:'hit'})
+ g.onclick=()=>{if(progress===1){selected=i;draw()}}
+ g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();g.onclick()}}
+ return {g,bar,dot,label,y}
+})
+function draw(){
+ const moving=progress<1,t=current[4],points=[]
+ nodes.forEach(({g,bar,dot,label,y},i)=>{
+ const n=current[i],x=82+4.6*n,h=32*(1-t),c=i===selected?'#087c74':'#2949cf'
+ bar.setAttribute('width',x-82);bar.setAttribute('y',y-h/2);bar.setAttribute('height',h);bar.setAttribute('fill',c)
+ dot.setAttribute('cx',x);dot.setAttribute('fill',c)
+ label.setAttribute('x',606);label.setAttribute('text-anchor','end');label.textContent=+n.toFixed(1)+'%'
+ g.setAttribute('aria-pressed',selected===i)
+ g.setAttribute('aria-disabled',moving);g.style.pointerEvents=moving?'none':'auto'
+ points.push(x+','+y)
+ })
+ $('line').setAttribute('points',points.join(' '));$('line').setAttribute('opacity',t)
+ const r=rows[selected]
+ $('area').textContent=r[1];$('value').textContent=+current[selected].toFixed(1)+'%'
+ $('detail').textContent=moving?'过渡中 · 暂停选区':'第 '+(week+1)+' 周 / 已选'
+ $('compare').innerHTML=r.slice(2).map((n,i)=>'<div class="flex"><span>第 '+(i+1)+' 周</span><b>'+n+'%</b></div>').join('')
+ $('clock').value=Math.round(progress*100);$('percentage').textContent=$('clock').value+'%'
+ const status=moving?'切换中':'第 '+(week+1)+' 周 · '+(view?'折线':'柱状')
+ if($('status').textContent!==status)$('status').textContent=status
+}
+function seek(p){
+ progress=Math.max(0,Math.min(1,p))
+ current=target().map((n,i)=>from[i]+(n-from[i])*progress)
+ draw()
+}
+function tick(now){
+ seek((now-started)/800)
+ if(progress<1)frame=requestAnimationFrame(tick)
+}
+function resume(){
+ cancelAnimationFrame(frame)
+ $('clock').disabled=!$('manual').checked||reduced.matches
+ if(reduced.matches)seek(1)
+ else if(!$('manual').checked&&progress<1){
+ started=performance.now()-progress*800
+ frame=requestAnimationFrame(tick)
+ }
+}
+function change(w,v){
+ if(w===week&&v===view)return
+ from=current.slice();week=w;view=v
+ sync();seek(reduced.matches?1:0);resume()
+}
+function sync(){
+ for(const [id,n] of [['weeks',week],['views',view]])Array.from($(id).children).forEach((b,i)=>b.setAttribute('aria-pressed',i===n))
+}
+Array.from($('weeks').children).forEach((b,i)=>b.onclick=()=>change(i,view))
+Array.from($('views').children).forEach((b,i)=>b.onclick=()=>change(week,i))
+$('manual').onchange=resume
+$('clock').oninput=e=>seek(+e.target.value/100)
+reduced.onchange=resume
+sync();draw();resume()
+</script></html>
