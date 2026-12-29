@@ -1,16 +1,11 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>销售分析 · 澄数</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"></head>
-<body><a class="skip" href="#main">跳到主要内容</a>
-<header><div class="wrap row"><strong class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#5146dc"/><path d="M6 22L13 9l4 7 4-7 6 13H21l-2-5-3 6-3-6-2 5Z" fill="white"/></svg>澄数</strong><nav><a href="#main">销售概览</a><a href="#detail">交易明细</a></nav><button id="help">ⓘ　统计口径</button></div></header>
-<main class="wrap" id="main"><div class="row top"><div><h1>销售分析</h1><small>2027 年第一季度　/　模拟数据 · 人民币</small></div>
-<div class="filters"><select id="month" aria-label="月份"><option value="">全部月份</option><option value="01">1 月</option><option value="02">2 月</option><option value="03">3 月</option></select>
-<select id="channel" aria-label="渠道"><option value="">全部渠道</option><option>官网</option><option>门店</option><option>小程序</option></select><button id="reset">重置</button></div></div>
-<p id="error" role="alert" hidden></p><div id="cards" aria-live="polite"></div>
-<div class="plots"><section><div class="row"><h2>销售趋势</h2><select id="metric" aria-label="趋势指标"><option>净销售额</option><option>销售额</option><option>退款额</option></select></div><div id="plot"></div></section>
-<section><h2>销售渠道分布</h2><div id="share"></div></section></div>
-<section id="detail"><div class="row"><h2>交易明细 <small id="count"></small></h2><button id="csv">↓　导出 CSV</button></div>
-<div id="tabs" class="row"><button>全部</button><button>销售</button><button>退款</button><button>跨期退款</button></div>
-<div id="list"></div><div class="row pager"><small id="summary" role="status"></small><button id="prev" aria-label="上一页">‹</button><span id="page"></span><button id="next" aria-label="下一页">›</button></div></section>
-<footer>澄数　/　销售分析　　 按事件发生日统计 · 北京时间</footer></main>
-<dialog aria-labelledby="heading"><form method="dialog"><button aria-label="关闭">×</button></form><div id="info"></div></dialog>
-<script src="input/data.js"></script><script src="ledger.js"></script><script src="app.js"></script></body></html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>松间书房 · 会员中心</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"></head>
+<body><header><b>▥　松间书房</b><nav><a href="#rights">权益</a><a href="#bill">明细</a><a href="#edit">资料</a></nav></header>
+<main><section><div class="card"><svg viewBox="0 0 300 240" aria-label="书页展开的金线纹样" role="img"><g fill="none" stroke="#e2ca89"><path d="M300 10 Q105 -10 142 219 Q90 120 0 88"/><path d="M300 16 Q110 -4 142 219 Q86 125 0 94"/><path d="M300 22 Q115 2 142 219 Q82 130 0 100"/><path d="M300 28 Q120 8 142 219 Q78 135 0 106"/><path d="M300 34 Q125 14 142 219 Q74 140 0 112"/><path d="M300 40 Q130 20 142 219 Q70 145 0 118"/><path d="M300 46 Q135 26 142 219 Q66 150 0 124"/><path d="M300 52 Q140 32 142 219 Q62 155 0 130"/><path d="M300 58 Q145 38 142 219 Q58 160 0 136"/><path d="M300 64 Q150 44 142 219 Q54 165 0 142"/><path d="M300 70 Q155 50 142 219 Q50 170 0 148"/><path d="M300 76 Q160 56 142 219 Q46 175 0 154"/><path d="M300 82 Q165 62 142 219 Q42 180 0 160"/><path d="M300 88 Q170 68 142 219 Q38 185 0 166"/><path d="M300 94 Q175 74 142 219 Q34 190 0 172"/><path d="M300 100 Q180 80 142 219 Q30 195 0 178"/><path d="M300 106 Q185 86 142 219 Q26 200 0 184"/><path d="M300 112 Q190 92 142 219 Q22 205 0 190"/><path d="M300 118 Q195 98 142 219 Q18 210 0 196"/><path d="M300 124 Q200 104 142 219 Q14 215 0 202"/><path d="M300 130 Q205 110 142 219 Q10 220 0 208"/><path d="M300 136 Q210 116 142 219 Q6 225 0 214"/><path d="M300 142 Q215 122 142 219 Q2 230 0 220"/></g></svg>
+<small>SONGJIAN　 /　虚构会员</small><h1></h1>可用积分<strong></strong><small>NO. 0068　　读者卡</small></div>
+<form id="edit" novalidate><h2>我的资料</h2><label>阅读昵称<input id="nick" maxlength="16" aria-describedby="err"></label><em id="err"></em>
+<label>演示邮箱<input id="mail" aria-describedby="warn"></label><em id="warn"></em><small>限 @example.invalid，勿填真实资料。刷新保留已保存资料，重置恢复初始资料。</small>
+<p><button>保存资料</button> <button type="button" id="reset">重置</button></p><output></output></form></section>
+<section><article id="rights"><h2>会员权益</h2><label>演示时刻 · UTC　<select></select></label><p><small>以下日期均为 UTC 00:00，含起日，不含止日。</small></p><div id="tickets"></div><p role="status"></p></article>
+<article id="bill"><h2>积分流水</h2><div id="filters"><button>全部</button><button>收入</button><button>支出</button></div><small>2027 年 1 月　 /　筛选不改变可用积分</small><div id="rows"></div><details><summary>计算示例 · 不计入账本</summary><p id="example"></p></details></article></section></main>
+<script src="input.js"></script><script src="app.js"></script></body></html>
